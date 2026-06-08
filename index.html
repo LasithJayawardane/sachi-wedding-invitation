@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachi & Arshad - Wedding Invitation</title>
+    
+    <!-- Meta tags for SEO & Social Share Preview -->
+    <meta name="description" content="You are cordially invited to the wedding celebration of Sachi & Arshad. Join us on June 18, 2027.">
+    <meta property="og:title" content="Sachi & Arshad's Wedding Invitation">
+    <meta property="og:description" content="Celebrate love, laughter, and happily ever after with us.">
+    <meta property="og:image" content="assets/images/couple_hero.png">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Great Vibes & Playfair Display & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Sound System -->
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle music">
+        <i id="music-icon" class="fas fa-volume-mute"></i>
+    </button>
+    <!-- Background Audio (Soft piano instrumental) -->
+    <audio id="wedding-bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-logo">S & A</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#invitation">Invitation</a></li>
+            <li><a href="#details">Details</a></li>
+            <li><a href="#countdown">Countdown</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#rsvp">RSVP</a></li>
+        </ul>
+        <button class="nav-mobile-toggle" aria-label="Toggle navigation menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Canvas for Floating Glowing Particles -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Floating Flower Petals Container -->
+    <div id="petals-container"></div>
+
+    <!-- Section 1: Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+            <span class="hero-subtitle">The Wedding Celebration of</span>
+            <h1 class="hero-names">Sachi & Arshad</h1>
+            <p class="hero-date">June 18, 2027 • The Grand Chateau</p>
+            <div class="invite-badge">
+                <span class="invite-badge-text">You're Invited</span>
+            </div>
+            <a href="#invitation" class="scroll-down-btn" aria-label="Scroll down">
+                <i class="fa-solid fa-chevron-down bounce-animation"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 2: Invitation Card -->
+    <section id="invitation" class="invitation-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Invitation</h2>
+                <div class="divider"><i class="fa-solid fa-heart"></i></div>
+            </div>
+
+            <!-- 3D Card Interactive Envelope Area -->
+            <div class="envelope-wrapper" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="envelope" id="interactive-envelope">
+                    <div class="envelope-front">
+                        <div class="wax-seal">
+                            <span class="seal-initials">S & A</span>
+                            <div class="seal-ripple"></div>
+                        </div>
+                        <div class="envelope-instruction">Click Seal to Open</div>
+                    </div>
+                    
+                    <div class="envelope-back">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-pocket"></div>
+                        
+                        <!-- Invitation Card that slides out -->
+                        <div class="letter-card" id="invitation-letter">
+                            <div class="letter-border">
+                                <div class="letter-inner">
+                                    <div class="card-monogram">S&A</div>
+                                    <h3 class="card-title">Save the Date</h3>
+                                    <p class="card-text-main">
+                                        Together with their families,<br>
+                                        <strong>Sachi & Arshad</strong><br>
+                                        request the honor of your presence<br>
+                                        at their wedding ceremony.
+                                    </p>
+                                    <p class="card-date-time">
+                                        Friday, June 18, 2027<br>
+                                        at 4:00 in the afternoon
+                                    </p>
+                                    <p class="card-location">
+                                        The Grand Chateau<br>
+                                        Rosewood Valley
+                                    </p>
+                                    <a href="#rsvp" class="card-rsvp-btn" id="card-rsvp-trigger">RSVP Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Event Details -->
+    <section id="details" class="details-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Wedding Schedule</h2>
+                <div class="divider"><i class="fa-solid fa-heart"></i></div>
+            </div>
+
+            <div class="details-grid">
+                <!-- Ceremony Card -->
+                <div class="details-card" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="card-icon-wrap">
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                    <h3>The Ceremony</h3>
+                    <p class="detail-time"><i class="fa-regular fa-clock"></i> 4:00 PM - 5:30 PM</p>
+                    <p class="detail-location"><i class="fa-solid fa-map-location-dot"></i> The Glass Chapel, The Grand Chateau</p>
+                    <p class="detail-desc">A beautiful outdoor sunset garden ceremony where we will share our vows and begin our journey together.</p>
+                    <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-location">
+                        <i class="fa-solid fa-location-arrow"></i> View Ceremony Location
+                    </a>
+                </div>
+
+                <!-- Reception Card -->
+                <div class="details-card" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="card-icon-wrap">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </div>
+                    <h3>The Reception</h3>
+                    <p class="detail-time"><i class="fa-regular fa-clock"></i> 6:00 PM - Midnight</p>
+                    <p class="detail-location"><i class="fa-solid fa-map-location-dot"></i> The Grand Ballroom, The Grand Chateau</p>
+                    <p class="detail-desc">Join us for a magical evening of gourmet dining, music, cocktails, and dancing under the stars.</p>
+                    <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-location">
+                        <i class="fa-solid fa-location-arrow"></i> View Reception Location
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Countdown Timer -->
+    <section id="countdown" class="countdown-section">
+        <div class="countdown-overlay"></div>
+        <div class="container">
+            <div class="countdown-content" data-aos="zoom-in" data-aos-duration="1000">
+                <span class="countdown-pretitle">Counting Down to Happily Ever After</span>
+                <h2 class="countdown-title">The Big Day</h2>
+                
+                <div class="timer-container" id="timer">
+                    <div class="timer-box">
+                        <span id="days" class="timer-number">00</span>
+                        <span class="timer-label">Days</span>
+                    </div>
+                    <div class="timer-separator">:</div>
+                    <div class="timer-box">
+                        <span id="hours" class="timer-number">00</span>
+                        <span class="timer-label">Hours</span>
+                    </div>
+                    <div class="timer-separator">:</div>
+                    <div class="timer-box">
+                        <span id="minutes" class="timer-number">00</span>
+                        <span class="timer-label">Mins</span>
+                    </div>
+                    <div class="timer-separator">:</div>
+                    <div class="timer-box">
+                        <span id="seconds" class="timer-number">00</span>
+                        <span class="timer-label">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Gallery</h2>
+                <div class="divider"><i class="fa-solid fa-heart"></i></div>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100" data-src="assets/gallery/rings.png">
+                    <img src="assets/gallery/rings.png" alt="Wedding Rings" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>The Rings</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200" data-src="assets/gallery/bouquet.png">
+                    <img src="assets/gallery/bouquet.png" alt="Wedding Bouquet" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>The Bouquet</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300" data-src="assets/gallery/venue.png">
+                    <img src="assets/gallery/venue.png" alt="Wedding Venue" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>The Venue</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400" data-src="assets/gallery/cake.png">
+                    <img src="assets/gallery/cake.png" alt="Wedding Cake" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="overlay-content">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>The Cake</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+        <button class="lightbox-prev" aria-label="Previous Image"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lightbox-content-wrap">
+            <img class="lightbox-img" src="" alt="Zoomed Photo">
+            <div class="lightbox-caption"></div>
+        </div>
+        <button class="lightbox-next" aria-label="Next Image"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Section 6: RSVP Form -->
+    <section id="rsvp" class="rsvp-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>R.S.V.P</h2>
+                <div class="divider"><i class="fa-solid fa-heart"></i></div>
+            </div>
+
+            <div class="rsvp-card-wrapper" data-aos="fade-up" data-aos-duration="1200">
+                <div class="rsvp-card">
+                    <p class="rsvp-subtitle">Please respond by May 15, 2027</p>
+                    <form id="wedding-rsvp-form">
+                        <div class="form-group">
+                            <label for="rsvp-name">Full Name</label>
+                            <input type="text" id="rsvp-name" name="name" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rsvp-guests">Number of Guests</label>
+                                <select id="rsvp-guests" name="guests" required>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 Persons</option>
+                                    <option value="3">3 Persons</option>
+                                    <option value="4">4 Persons</option>
+                                    <option value="5">5 Persons</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="rsvp-attendance">Attendance</label>
+                                <select id="rsvp-attendance" name="attendance" required>
+                                    <option value="yes">Accepts with pleasure</option>
+                                    <option value="no">Declines with regret</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rsvp-message">Congratulatory Message / Special Notes</label>
+                            <textarea id="rsvp-message" name="message" placeholder="Leave a sweet message for the couple..." rows="4"></textarea>
+                        </div>
+
+                        <button type="submit" class="rsvp-submit-btn">
+                            <span>Send Invitation Response</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Form Confirmation Modal -->
+    <div id="rsvp-success-modal" class="rsvp-modal">
+        <div class="rsvp-modal-content">
+            <div class="modal-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Response Received!</h2>
+            <p id="rsvp-modal-feedback"></p>
+            <button class="rsvp-modal-close-btn" id="close-success-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Section 7: Footer -->
+    <footer class="wedding-footer">
+        <div class="container">
+            <div class="footer-monogram">S&A</div>
+            <p class="footer-quote">"Once in a while, right in the middle of an ordinary life, love gives us a fairy tale."</p>
+            <p class="footer-thankyou">Thank you for sharing in our happiness</p>
+            
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+            </div>
+            
+            <p class="footer-copyright">&copy; 2027 Sachi & Arshad. Built with love.</p>
+        </div>
+    </footer>
+
+    <!-- Libraries: AOS and Confetti -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Core Script -->
+    <script src="script.js"></script>
+</body>
+</html>

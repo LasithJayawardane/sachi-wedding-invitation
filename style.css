@@ -1,0 +1,1537 @@
+/* ==========================================================================
+   LUXURY WEDDING INVITATION - DESIGN SYSTEM & STYLES
+   ========================================================================== */
+
+/* 1. Custom CSS Variables & Design Tokens */
+:root {
+    --color-primary: #b76e79;          /* Rose Gold */
+    --color-primary-rgb: 183, 110, 121;
+    --color-primary-light: #ffd2d7;    /* Light Blush */
+    --color-primary-dark: #8c4e57;     /* Dark Rose Gold */
+    --color-bg-pink: #fff3f5;          /* Warm Blush background */
+    --color-bg-white: #ffffff;
+    --color-text-dark: #3a2e30;        /* Elegant Dark Charcoal */
+    --color-text-light: #7a6e70;       /* Secondary Muted text */
+    --color-gold: #c5a880;             /* Soft Champagne Gold */
+    --color-gold-hover: #b4966d;
+    
+    /* Typography */
+    --font-cursive: 'Great Vibes', cursive;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    
+    /* Animations & Timing */
+    --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-fast: all 0.3s ease;
+    
+    /* Luxury Glassmorphism Preset */
+    --glass-bg: rgba(255, 248, 248, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-shadow: 0 15px 35px rgba(183, 110, 121, 0.12), 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* 2. Global Resets & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-text-dark);
+    background-color: var(--color-bg-pink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-bg-pink);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary-light);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+}
+
+/* Layout Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.section-header .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.section-header .divider::before,
+.section-header .divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-primary), transparent);
+}
+
+/* Background Particle & Petal Canvas */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    background: linear-gradient(135deg, #ffd2d7, #ffb3bc);
+    border-radius: 150% 0 150% 150%;
+    opacity: 0.7;
+    pointer-events: none;
+    transform-origin: 0 0;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.05));
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(0, -50px) rotate(0deg) scale(0.6);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(100px, 105vh) rotate(360deg) scale(0.6);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   3. Navigation Bar (Glassmorphic)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    z-index: 100;
+    transition: var(--transition-smooth);
+    background: rgba(255, 243, 245, 0);
+}
+
+.navbar.scrolled {
+    padding: 12px 50px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(183, 110, 121, 0.08);
+}
+
+.nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--color-primary-dark);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: var(--color-primary);
+    transition: var(--transition-fast);
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-primary-dark);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Ambient Audio Floating Button */
+.music-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 2px solid var(--glass-border);
+    color: var(--color-bg-white);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(183, 110, 121, 0.35);
+    z-index: 99;
+    transition: var(--transition-smooth);
+}
+
+.music-toggle:hover {
+    transform: scale(1.1) rotate(10deg);
+    background: var(--color-primary-dark);
+    box-shadow: 0 10px 30px rgba(183, 110, 121, 0.5);
+}
+
+/* ==========================================================================
+   4. Hero Section
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('assets/images/couple_hero.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    color: var(--color-bg-white);
+    padding: 0 20px;
+    z-index: 2;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(58, 46, 48, 0.45),
+        rgba(183, 110, 121, 0.35),
+        rgba(255, 243, 245, 1)
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.hero-names {
+    font-family: var(--font-cursive);
+    font-size: 6.5rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: var(--color-bg-white);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hero-date {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 45px;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.invite-badge {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 30px;
+    transition: var(--transition-smooth);
+}
+
+.invite-badge:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: translateY(-3px);
+}
+
+.invite-badge-text {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.scroll-down-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-primary-dark);
+    font-size: 1.5rem;
+    z-index: 3;
+    cursor: pointer;
+}
+
+.bounce-animation {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-12px);
+    }
+    60% {
+        transform: translateY(-6px);
+    }
+}
+
+/* ==========================================================================
+   5. Invitation Section (3D Card & Envelope)
+   ========================================================================== */
+.invitation-section {
+    padding: 100px 0;
+    background: radial-gradient(circle at top, #fff3f5 0%, #ffe6e8 100%);
+    position: relative;
+    z-index: 2;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 380px;
+    margin: 60px auto 140px;
+    perspective: 1500px;
+}
+
+/* Envelope Container */
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+}
+
+/* Front Cover of Envelope */
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5d6da 0%, #e0b4b9 100%);
+    border-radius: 12px;
+    box-shadow: 0 25px 50px rgba(183, 110, 121, 0.25);
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.envelope-front::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 1px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.wax-seal {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #b83d4e 0%, #8a202e 100%);
+    box-shadow: 0 8px 20px rgba(138, 32, 46, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 20;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.wax-seal:hover {
+    transform: scale(1.08);
+}
+
+.seal-initials {
+    font-family: var(--font-serif);
+    color: var(--color-gold);
+    font-weight: bold;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+}
+
+/* Wax Seal ripple animation */
+.seal-ripple {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(138, 32, 46, 0.4);
+    animation: ripple 2.5s infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.envelope-instruction {
+    margin-top: 25px;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+    font-weight: 500;
+}
+
+/* Back of Envelope (Open layout) */
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e9c2c6;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    transform: rotateY(180deg);
+    z-index: 5;
+}
+
+/* Envelope Flap that flips open */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 250px solid transparent;
+    border-right: 250px solid transparent;
+    border-bottom: 180px solid #e0b4b9;
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.envelope-pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to top, #d9abb1, #e6b8bd);
+    border-radius: 0 0 12px 12px;
+    z-index: 4;
+}
+
+.envelope-pocket::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 250px solid #e9c2c6;
+    border-right: 250px solid transparent;
+    border-bottom: 200px solid transparent;
+}
+
+.envelope-pocket::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-right: 250px solid #e9c2c6;
+    border-left: 250px solid transparent;
+    border-bottom: 200px solid transparent;
+}
+
+/* Invitation Letter Inside */
+.letter-card {
+    position: absolute;
+    top: 15px;
+    left: 25px;
+    width: 450px;
+    height: 350px;
+    background: var(--color-bg-white);
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.1s;
+    transition-delay: 0.2s;
+    z-index: 2; /* behind the pocket */
+    padding: 10px;
+}
+
+.letter-border {
+    border: 1px solid var(--color-primary-light);
+    height: 100%;
+    padding: 15px;
+    border-radius: 6px;
+    position: relative;
+}
+
+.letter-border::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border: 2px solid var(--color-gold);
+    opacity: 0.45;
+    border-radius: 4px;
+}
+
+.letter-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.card-monogram {
+    font-family: var(--font-cursive);
+    font-size: 2rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 5px;
+}
+
+.card-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-gold);
+    margin-bottom: 12px;
+}
+
+.card-text-main {
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.card-date-time {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-bottom: 8px;
+}
+
+.card-location {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 18px;
+}
+
+.card-rsvp-btn {
+    display: inline-block;
+    padding: 8px 24px;
+    background: var(--color-primary);
+    color: var(--color-bg-white);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(183, 110, 121, 0.2);
+    transition: var(--transition-fast);
+}
+
+.card-rsvp-btn:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(183, 110, 121, 0.35);
+}
+
+/* OPEN ENVELOPE ANIMATION STATES */
+/* Rotate entire envelope to show back */
+.envelope.flipped {
+    transform: rotateY(180deg);
+}
+
+/* Flip flap open upward */
+.envelope.flipped.flap-opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1; /* flap moves behind */
+}
+
+/* Slide letter up and bring to front */
+.envelope.flipped.flap-opened.letter-opened .letter-card {
+    transform: translateY(-260px) scale(1.05);
+    z-index: 15; /* sits in front of pocket & flap */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================================================
+   6. Event Details (Glassmorphic Cards)
+   ========================================================================== */
+.details-section {
+    padding: 100px 0;
+    background: var(--color-bg-pink);
+    position: relative;
+    z-index: 2;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.details-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-smooth);
+}
+
+.details-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 45px rgba(183, 110, 121, 0.16);
+    border-color: rgba(255, 255, 255, 0.95);
+}
+
+.card-icon-wrap {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(183, 110, 121, 0.1);
+    color: var(--color-primary-dark);
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    border: 1px solid rgba(183, 110, 121, 0.2);
+    transition: var(--transition-fast);
+}
+
+.details-card:hover .card-icon-wrap {
+    background: var(--color-primary);
+    color: var(--color-bg-white);
+    transform: scale(1.05);
+}
+
+.details-card h3 {
+    font-size: 1.8rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.detail-time,
+.detail-location {
+    font-weight: 500;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.detail-time i,
+.detail-location i {
+    color: var(--color-primary);
+}
+
+.detail-desc {
+    color: var(--color-text-light);
+    margin: 20px 0 35px;
+    font-size: 0.95rem;
+}
+
+.btn-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 30px;
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary-dark);
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.btn-location:hover {
+    background: var(--color-primary);
+    color: var(--color-bg-white);
+    box-shadow: 0 8px 20px rgba(183, 110, 121, 0.25);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   7. Countdown Section
+   ========================================================================== */
+.countdown-section {
+    position: relative;
+    padding: 120px 0;
+    background-image: url('assets/gallery/venue.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    color: var(--color-bg-white);
+    z-index: 2;
+}
+
+.countdown-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(58, 46, 48, 0.65);
+    z-index: 1;
+}
+
+.countdown-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.countdown-pretitle {
+    font-family: var(--font-cursive);
+    font-size: 2.2rem;
+    color: var(--color-primary-light);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.countdown-title {
+    font-size: 3rem;
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+}
+
+.timer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.timer-box {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    width: 110px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: var(--transition-fast);
+}
+
+.timer-box:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.timer-number {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 5px;
+}
+
+.timer-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.timer-separator {
+    font-size: 2.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: var(--font-serif);
+}
+
+/* ==========================================================================
+   8. Gallery Section (Lightbox Included)
+   ========================================================================== */
+.gallery-section {
+    padding: 100px 0;
+    background: radial-gradient(circle at top, #fff3f5 0%, #ffd2d7 100%);
+    position: relative;
+    z-index: 2;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    box-shadow: 0 10px 25px rgba(183, 110, 121, 0.12);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(183, 110, 121, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.overlay-content {
+    color: var(--color-bg-white);
+    text-align: center;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.overlay-content i {
+    font-size: 1.8rem;
+}
+
+.overlay-content span {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-item:hover .overlay-content {
+    transform: translateY(0);
+}
+
+/* Custom Lightbox Modal */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(38, 26, 28, 0.95);
+    z-index: 999;
+    display: none; /* controlled by JS */
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+.lightbox-content-wrap {
+    position: relative;
+    max-width: 80%;
+    max-height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lightbox-img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 6px;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+}
+
+.lightbox.active .lightbox-img {
+    transform: scale(1);
+}
+
+.lightbox-caption {
+    color: var(--color-bg-white);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    margin-top: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    background: none;
+    border: none;
+    color: var(--color-bg-white);
+    font-size: 3rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.lightbox-close:hover {
+    color: var(--color-primary-light);
+    transform: scale(1.1);
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--color-bg-white);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary-light);
+}
+
+.lightbox-prev {
+    left: 40px;
+}
+
+.lightbox-next {
+    right: 40px;
+}
+
+/* ==========================================================================
+   9. RSVP Form Section
+   ========================================================================== */
+.rsvp-section {
+    padding: 100px 0;
+    background: var(--color-bg-pink);
+    position: relative;
+    z-index: 2;
+}
+
+.rsvp-card-wrapper {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.rsvp-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 50px 45px;
+    box-shadow: var(--glass-shadow);
+}
+
+.rsvp-subtitle {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 40px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.rsvp-card label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+
+.rsvp-card input[type="text"],
+.rsvp-card select,
+.rsvp-card textarea {
+    padding: 14px 18px;
+    border: 1px solid rgba(183, 110, 121, 0.25);
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    transition: var(--transition-fast);
+    outline: none;
+}
+
+.rsvp-card input[type="text"]:focus,
+.rsvp-card select:focus,
+.rsvp-card textarea:focus {
+    border-color: var(--color-primary);
+    background: var(--color-bg-white);
+    box-shadow: 0 0 10px rgba(183, 110, 121, 0.15);
+}
+
+.rsvp-submit-btn {
+    width: 100%;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border: none;
+    border-radius: 30px;
+    color: var(--color-bg-white);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(183, 110, 121, 0.3);
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.rsvp-submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(183, 110, 121, 0.45);
+    filter: brightness(1.08);
+}
+
+.rsvp-submit-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Custom Modal Styling */
+.rsvp-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(58, 46, 48, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.rsvp-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.rsvp-modal-content {
+    background: var(--color-bg-white);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.rsvp-modal.active .rsvp-modal-content {
+    transform: scale(1);
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.rsvp-modal-content h2 {
+    font-size: 2.2rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 12px;
+}
+
+.rsvp-modal-content p {
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.rsvp-modal-close-btn {
+    padding: 10px 35px;
+    background: var(--color-primary);
+    color: var(--color-bg-white);
+    border: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.rsvp-modal-close-btn:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   10. Wedding Footer Section
+   ========================================================================== */
+.wedding-footer {
+    background: radial-gradient(circle at bottom, #2d2022 0%, #1e1315 100%);
+    padding: 80px 0 50px;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-monogram {
+    font-family: var(--font-cursive);
+    font-size: 3.5rem;
+    color: var(--color-gold);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.footer-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto 25px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-thankyou {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--color-primary-light);
+    margin-bottom: 45px;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.footer-socials a {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-socials a:hover {
+    color: var(--color-bg-white);
+    background: var(--color-primary);
+    border-color: var(--color-primary-light);
+    transform: translateY(-3px) rotate(8deg);
+}
+
+.footer-copyright {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   11. Responsiveness & Media Queries
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .navbar {
+        padding: 20px 24px;
+    }
+    
+    .navbar.scrolled {
+        padding: 12px 24px;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: rgba(255, 243, 245, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-left: 1px solid var(--glass-border);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transition: right 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        z-index: 90;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+    
+    .nav-mobile-toggle {
+        display: block;
+        z-index: 100;
+    }
+    
+    .hero-names {
+        font-size: 4.5rem;
+    }
+    
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .timer-container {
+        gap: 15px;
+    }
+    
+    .timer-box {
+        width: 80px;
+        padding: 15px 5px;
+    }
+    
+    .timer-number {
+        font-size: 2rem;
+    }
+    
+    .timer-separator {
+        font-size: 1.8rem;
+    }
+    
+    .lightbox-prev,
+    .lightbox-next {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    .lightbox-prev { left: 15px; }
+    .lightbox-next { right: 15px; }
+    .lightbox-content-wrap { max-width: 90%; }
+}
+
+@media (max-width: 576px) {
+    .hero-names {
+        font-size: 3.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+        letter-spacing: 4px;
+    }
+    
+    .envelope-wrapper {
+        max-width: 320px;
+        height: 250px;
+        margin-bottom: 240px; /* Needs extra space bottom because card slides up higher than envelope height */
+    }
+    
+    .envelope-flap {
+        border-left-width: 160px;
+        border-right-width: 160px;
+        border-bottom-width: 120px;
+    }
+    
+    .envelope-pocket {
+        height: 140px;
+    }
+    
+    .envelope-pocket::before {
+        border-left-width: 160px;
+        border-bottom-width: 140px;
+    }
+    
+    .envelope-pocket::after {
+        border-right-width: 160px;
+        border-bottom-width: 140px;
+    }
+    
+    .letter-card {
+        width: 290px;
+        height: 230px;
+        left: 15px;
+        top: 10px;
+        padding: 6px;
+    }
+    
+    .letter-border {
+        padding: 8px;
+    }
+    
+    .card-monogram {
+        font-size: 1.4rem;
+        margin-bottom: 2px;
+    }
+    
+    .card-title {
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+        margin-bottom: 5px;
+    }
+    
+    .card-text-main {
+        font-size: 0.75rem;
+        margin-bottom: 5px;
+        line-height: 1.4;
+    }
+    
+    .card-date-time {
+        font-size: 0.75rem;
+        margin-bottom: 4px;
+    }
+    
+    .card-location {
+        font-size: 0.7rem;
+        margin-bottom: 8px;
+    }
+    
+    .card-rsvp-btn {
+        padding: 5px 15px;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+    
+    .envelope.flipped.flap-opened.letter-opened .letter-card {
+        transform: translateY(-200px) scale(1.02);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .rsvp-card {
+        padding: 30px 20px;
+    }
+    
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .timer-container {
+        flex-wrap: wrap;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+    .timer-separator {
+        display: none;
+    }
+}
